@@ -7,7 +7,7 @@ const tools = {
 };
 
 async function reachRedesign(page: Page, entry = tools.glue) {
-  await page.goto('/');
+  await page.goto('./');
   await page.getByRole('button', { name: /도구 접수하기/ }).click();
   await page.getByRole('button', { name: entry.tool }).click();
   await page.getByRole('button', { name: entry.problem }).click();
@@ -61,7 +61,7 @@ for (const [name, entry] of Object.entries(tools)) {
 }
 
 test('키보드로 시작하고 첫 도구를 선택할 수 있다', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.keyboard.press('Tab');
   while (!(await page.getByRole('button', { name: /도구 접수하기/ }).evaluate((node) => node === document.activeElement))) await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
@@ -69,7 +69,7 @@ test('키보드로 시작하고 첫 도구를 선택할 수 있다', async ({ pa
 });
 
 test('업데이트 내역은 Escape 뒤 호출 버튼으로 초점이 돌아온다', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   const button = page.getByRole('button', { name: '업데이트 내역' });
   await button.click();
   await expect(page.getByRole('dialog')).toBeVisible();
@@ -79,7 +79,7 @@ test('업데이트 내역은 Escape 뒤 호출 버튼으로 초점이 돌아온�
 
 test('320px와 200% 확대에서 가로 스크롤이 없다', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
-  await page.goto('/');
+  await page.goto('./');
   await page.evaluate(() => { document.documentElement.style.zoom = '2'; });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
@@ -88,13 +88,13 @@ test('320px와 200% 확대에서 가로 스크롤이 없다', async ({ page }) =
 test('외부 출처 요청과 API 요청을 만들지 않는다', async ({ page }) => {
   const foreign: string[] = [];
   page.on('request', (request) => { const url = new URL(request.url()); if (url.origin !== 'http://127.0.0.1:4173') foreign.push(request.url()); });
-  await page.goto('/');
+  await page.goto('./');
   await page.getByRole('button', { name: /도구 접수하기/ }).click();
   expect(foreign).toEqual([]);
 });
 
 test('시작 화면에 활동 시간과 생각 실험 안내가 보인다', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.getByText(/15~20분/)).toBeVisible();
   await expect(page.getByText(/화면 속 생각 실험/)).toBeVisible();
 });
