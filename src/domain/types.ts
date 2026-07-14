@@ -29,6 +29,7 @@ export interface TestCondition {
   label: string;
   instruction: string;
   baselineObservationId: string;
+  baselineResult: string;
   constraintIds: string[];
 }
 
@@ -51,6 +52,7 @@ export interface PartOption {
   ariaLabel: string;
   effect: string;
   changePhrase: string;
+  testIntro: string;
 }
 
 export interface Feedback { id: string; effect: string; remaining: string }

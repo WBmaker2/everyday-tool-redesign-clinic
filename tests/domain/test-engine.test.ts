@@ -17,6 +17,7 @@ describe('deterministic test engine', () => {
     ['pencil-cup', 'cup-slides', 'extra-wide-base', 'desk-bump', 'new-tradeoff'],
   ] as const)('%s %s %s %s => %s', (tool, problem, part, test, outcome) => expect(evaluateTest(tool, problem, part, test).outcome).toBe(outcome));
   it('includes the same baseline observation', () => expect(evaluateTest('glue-cap', 'cap-rolls', 'hex-cap', 'tilted-desk').baselineObservationId).toBe('base-cap-roll'));
+  it('connects the exact test condition to its feedback', () => expect(evaluateTest('bag-zipper', 'zip-small', 'textured-tab', 'glove-grip').feedbackId).toBe('zipper-glove-solved'));
   it('returns the same result for repeated input', () => expect(evaluateDesign('bag-zipper', 'zip-small', 'large-loop')).toEqual(evaluateDesign('bag-zipper', 'zip-small', 'large-loop')));
   it('throws when a rule is missing', () => expect(() => evaluateTest('glue-cap', 'cap-rolls', 'hex-cap', 'tilted-desk', [])).toThrow());
 });

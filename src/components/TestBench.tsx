@@ -3,9 +3,9 @@ import type { PartOption, TestCondition, TestResultRecord, ToolScenario } from '
 import { ToolPreview } from './ToolPreview';
 
 const outcomeCopy = {
-  solved: { icon: '✓', title: '이 시험에서는 불편이 줄었어요' },
-  improved: { icon: '◐', title: '한 가지는 조금 나아졌어요' },
-  'new-tradeoff': { icon: '!', title: '이 시험에서 새 불편이 생겼어요' },
+  solved: { icon: '✓', title: '바꾼 후 불편이 줄었어요' },
+  improved: { icon: '◐', title: '바꾼 후 조금 나아졌어요' },
+  'new-tradeoff': { icon: '!', title: '바꾼 후 새 불편이 생겼어요' },
 };
 
 interface Props {
@@ -20,7 +20,7 @@ export function TestBench({ scenario, part, results, onRun, onComplete }: Props)
   const done = Object.keys(results).length === 2;
   return (
     <section className="screen" data-od-id="test-bench" aria-labelledby="test-title">
-      <div className="screen-heading"><span className="question-number">04</span><div><h1 id="test-title">같은 조건으로 시험해요</h1><p>{part.shortLabel}을 붙인 도구와 원래 도구를 비교해요.</p></div></div>
+      <div className="screen-heading"><span className="question-number">04</span><div><h1 id="test-title">같은 조건으로 시험해요</h1><p>{part.testIntro} 원래 도구와 나란히 비교해요.</p></div></div>
       <ToolPreview toolId={scenario.id} partId={part.id} compare />
       <div className="test-grid">{scenario.tests.map((test) => {
         const result = results[test.id];
@@ -29,8 +29,9 @@ export function TestBench({ scenario, part, results, onRun, onComplete }: Props)
         return (
           <article className="test-card" key={test.id}>
             <div className="test-heading"><span>시험 {scenario.tests.indexOf(test) + 1}</span><h2>{test.label}</h2></div>
-            <p><b>바꾸기 전:</b> {test.instruction} 원래 도구에서는 불편이 나타나요.</p>
-            {!result ? <button type="button" className="secondary-button full" onClick={() => onRun(test)}>같은 조건으로 시험해 보기</button> : (
+            <p><b>시험 조건:</b> {test.instruction}</p>
+            <p><b>바꾸기 전 결과:</b> {test.baselineResult}</p>
+            {!result ? <button type="button" className="secondary-button full" onClick={() => onRun(test)}>바꾼 후 예상 결과 확인하기</button> : (
               <div className={`result ${result.outcome}`} aria-live="polite"><strong><span>{copy?.icon}</span>{copy?.title}</strong><p>{detail?.effect}</p><p><b>남은 점:</b> {detail?.remaining}</p></div>
             )}
           </article>

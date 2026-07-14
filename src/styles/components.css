@@ -68,6 +68,8 @@
 .summary-board { text-align: center; }
 .summary-icon { font-size: 60px; }
 .summary-board ul { list-style: none; padding: 0; }
+.summary-board li { display: flex; justify-content: center; gap: 10px; margin-top: 8px; }
+.summary-board li strong { color: var(--accent-dark); }
 .prescription-screen { text-align: center; }
 .prescription-heading span { font: 700 12px ui-monospace, monospace; letter-spacing: .08em; color: var(--accent-dark); }
 .prescription-heading h1 { margin: 8px 0; }

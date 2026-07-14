@@ -15,10 +15,19 @@ const matrices: RuleMatrix[] = [
   { tool: 'pencil-cup', problems: ['cup-tilts', 'cup-slides'], parts: ['wide-base', 'weighted-base', 'non-slip-pad', 'extra-wide-base'], tests: ['long-pencil-removal', 'desk-bump'], outcomes: [['solved', 'solved'], ['solved', 'solved'], ['improved', 'solved'], ['solved', 'new-tradeoff']] },
 ];
 
-function feedbackFor(outcome: TestOutcome, testIndex: number, tool: ToolId) {
-  if (outcome === 'new-tradeoff') return tool === 'bag-zipper' ? 'tradeoff-snag' : 'tradeoff-space';
-  if (outcome === 'improved') return testIndex === 0 ? 'improved-shape' : 'improved-grip';
-  return testIndex === 0 ? 'solved-stable' : 'solved-grip';
+const feedbackIds: Record<TestId, Partial<Record<TestOutcome, string>>> = {
+  'tilted-desk': { solved: 'glue-tilted-solved', improved: 'glue-tilted-improved' },
+  'one-hand-open': { solved: 'glue-one-hand-solved', 'new-tradeoff': 'glue-one-hand-tradeoff' },
+  'bare-hand-grip': { solved: 'zipper-bare-solved' },
+  'glove-grip': { solved: 'zipper-glove-solved', improved: 'zipper-glove-improved', 'new-tradeoff': 'zipper-glove-tradeoff' },
+  'long-pencil-removal': { solved: 'cup-pencil-solved', improved: 'cup-pencil-improved' },
+  'desk-bump': { solved: 'cup-bump-solved', 'new-tradeoff': 'cup-bump-tradeoff' },
+};
+
+function feedbackFor(outcome: TestOutcome, testId: TestId) {
+  const feedbackId = feedbackIds[testId][outcome];
+  if (!feedbackId) throw new Error(`시험 결과 문구가 없습니다: ${testId}/${outcome}`);
+  return feedbackId;
 }
 
 export const compatibilityRules: CompatibilityRule[] = matrices.flatMap(
@@ -27,7 +36,7 @@ export const compatibilityRules: CompatibilityRule[] = matrices.flatMap(
       const outcome = outcomes[partIndex][testIndex];
       return {
         scenarioId: tool, problemId, partId, testId, outcome,
-        feedbackId: feedbackFor(outcome, testIndex, tool),
+        feedbackId: feedbackFor(outcome, testId),
         ...(outcome === 'new-tradeoff' ? { tradeoffId: tool === 'bag-zipper' ? '걸림' : '공간' } : {}),
       };
     })),

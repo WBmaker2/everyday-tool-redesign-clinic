@@ -18,8 +18,8 @@ async function finishAttempt(page: Page, part: RegExp) {
   await page.getByRole('checkbox', { name: /시험 약속/ }).check();
   await page.getByRole('button', { name: part }).click();
   await page.getByRole('button', { name: /이 부품으로 시험하기/ }).click();
-  await page.getByRole('button', { name: /같은 조건으로 시험해 보기/ }).first().click();
-  await page.getByRole('button', { name: /같은 조건으로 시험해 보기/ }).first().click();
+  await page.getByRole('button', { name: /바꾼 후 예상 결과 확인하기/ }).first().click();
+  await page.getByRole('button', { name: /바꾼 후 예상 결과 확인하기/ }).first().click();
   await page.getByRole('button', { name: /두 시험 결과 살펴보기/ }).click();
 }
 
@@ -38,8 +38,8 @@ test('아주 긴 끈의 새 불편을 확인하고 넓은 고리로 수정한다
   await page.getByRole('button', { name: /다른 부품으로 고치기/ }).click();
   await page.getByRole('button', { name: tools.zipper.part }).click();
   await page.getByRole('button', { name: /이 부품으로 시험하기/ }).click();
-  await page.getByRole('button', { name: /같은 조건/ }).first().click();
-  await page.getByRole('button', { name: /같은 조건/ }).first().click();
+  await page.getByRole('button', { name: /바꾼 후 예상 결과/ }).first().click();
+  await page.getByRole('button', { name: /바꾼 후 예상 결과/ }).first().click();
   await page.getByRole('button', { name: /두 시험 결과/ }).click();
   await expect(page.getByRole('heading', { name: '리디자인 처방전' })).toBeVisible();
 });
@@ -97,4 +97,15 @@ test('시작 화면에 활동 시간과 생각 실험 안내가 보인다', asyn
   await page.goto('./');
   await expect(page.getByText(/15~20분/)).toBeVisible();
   await expect(page.getByText(/화면 속 생각 실험/)).toBeVisible();
+});
+
+test('시험 카드가 바꾸기 전과 바꾼 후를 분리해 보여 준다', async ({ page }) => {
+  await reachRedesign(page, tools.zipper);
+  await page.getByRole('checkbox', { name: /시험 약속/ }).check();
+  await page.getByRole('button', { name: /말랑하고 오돌토돌한 손잡이/ }).click();
+  await page.getByRole('button', { name: /이 부품으로 시험하기/ }).click();
+  await expect(page.getByText(/가방 지퍼에 말랑한 미끄럼 방지 손잡이를 달았어요/)).toBeVisible();
+  await expect(page.getByText('바꾸기 전 결과:')).toHaveCount(2);
+  await page.getByRole('button', { name: /바꾼 후 예상 결과/ }).first().click();
+  await expect(page.getByText('바꾼 후 불편이 줄었어요')).toBeVisible();
 });

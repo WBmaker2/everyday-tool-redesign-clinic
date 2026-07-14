@@ -13,7 +13,7 @@ export function PrescriptionCard({ scenario, attempt, onReset }: { scenario: Too
       <div className="prescription-sheet">
         <ToolPreview toolId={scenario.id} partId={part?.id} compare />
         <div className="prescription-facts"><p><b>발견한 불편</b><span>{problem?.evidencePhrase}</span></p><p><b>바꾼 부분</b><span>{part?.shortLabel} — {part?.effect}</span></p></div>
-        <div className="result-list">{attempt.results.map((result) => { const test = scenario.tests.find((item) => item.id === result.testId); const detail = feedback.find((item) => item.id === result.feedbackId); return <div key={result.testId}><strong>{test?.label}</strong><span>{result.outcome === 'solved' ? '✓ 불편이 줄었어요' : result.outcome === 'improved' ? '◐ 조금 나아졌어요' : '! 새 불편이 생겼어요'}</span><p>{detail?.effect} {detail?.remaining}</p></div>; })}</div>
+        <div className="result-list">{attempt.results.map((result) => { const test = scenario.tests.find((item) => item.id === result.testId); const detail = feedback.find((item) => item.id === result.feedbackId); return <div key={result.testId}><strong>{test?.label}</strong><span>{result.outcome === 'solved' ? '✓ 바꾼 후 불편이 줄었어요' : result.outcome === 'improved' ? '◐ 바꾼 후 조금 나아졌어요' : '! 바꾼 후 새 불편이 생겼어요'}</span><p>{detail?.effect} {detail?.remaining}</p></div>; })}</div>
         <blockquote>{buildPrescriptionSentence(scenario.id, attempt)}</blockquote>
         <p className="presentation-guide">그림을 보며 친구에게 설명해 보세요.</p>
       </div>

@@ -3,8 +3,8 @@ import type { AppStage } from '../domain/types';
 const steps = [
   { label: '살펴보기', stages: ['start', 'tool-pick', 'observe'] },
   { label: '바꾸기', stages: ['redesign'] },
-  { label: '시험하기', stages: ['test', 'revise'] },
-  { label: '설명하기', stages: ['prescription'] },
+  { label: '시험하기', stages: ['test'] },
+  { label: '설명하기', stages: ['revise', 'prescription'] },
 ];
 
 export function StepProgress({ stage }: { stage: AppStage }) {
