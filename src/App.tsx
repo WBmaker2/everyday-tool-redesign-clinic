@@ -38,11 +38,11 @@ export default function App() {
       <AppHeader stage={state.stage} onHistory={openHistory} />
       <main id="main" tabIndex={-1}>
         {state.stage === 'start' && <StartScreen onStart={() => dispatch({ type: 'START' })} />}
-        {state.stage === 'tool-pick' && <ToolPicker onSelect={(scenarioId) => dispatch({ type: 'SELECT_TOOL', scenarioId })} />}
-        {state.stage === 'observe' && scenario && <ObservationScreen scenario={scenario} hotspotId={state.selectedHotspotId} onHotspot={(hotspotId) => dispatch({ type: 'SELECT_HOTSPOT', hotspotId })} onProblem={(problemId) => dispatch({ type: 'SELECT_PROBLEM', problemId })} />}
-        {state.stage === 'redesign' && scenario && state.problemId && <RedesignScreen scenario={scenario} problemId={state.problemId} selectedPartId={state.selectedPartId} promiseChecked={state.promiseChecked} onCheck={(checked) => dispatch({ type: 'CHECK_PROMISE', checked })} onPart={(partId) => dispatch({ type: 'SELECT_PART', partId })} onTest={() => dispatch({ type: 'BEGIN_TESTS' })} />}
-        {state.stage === 'test' && scenario && part && <TestBench scenario={scenario} part={part} results={state.currentTestRuns} onRun={runTest} onComplete={completeAttempt} />}
-        {state.stage === 'revise' && scenario && attempt && <RevisionScreen scenario={scenario} attempt={attempt} onKeep={() => dispatch({ type: 'KEEP_DESIGN' })} onRevise={() => dispatch({ type: 'REVISE' })} />}
+        {state.stage === 'tool-pick' && <ToolPicker onBack={() => dispatch({ type: 'GO_BACK' })} onSelect={(scenarioId) => dispatch({ type: 'SELECT_TOOL', scenarioId })} />}
+        {state.stage === 'observe' && scenario && <ObservationScreen scenario={scenario} hotspotId={state.selectedHotspotId} onBack={() => dispatch({ type: 'GO_BACK' })} onHotspot={(hotspotId) => dispatch({ type: 'SELECT_HOTSPOT', hotspotId })} onProblem={(problemId) => dispatch({ type: 'SELECT_PROBLEM', problemId })} />}
+        {state.stage === 'redesign' && scenario && state.problemId && <RedesignScreen scenario={scenario} problemId={state.problemId} selectedPartId={state.selectedPartId} promiseChecked={state.promiseChecked} onBack={() => dispatch({ type: 'GO_BACK' })} onCheck={(checked) => dispatch({ type: 'CHECK_PROMISE', checked })} onPart={(partId) => dispatch({ type: 'SELECT_PART', partId })} onTest={() => dispatch({ type: 'BEGIN_TESTS' })} />}
+        {state.stage === 'test' && scenario && part && <TestBench scenario={scenario} part={part} results={state.currentTestRuns} onBack={() => dispatch({ type: 'GO_BACK' })} onRun={runTest} onComplete={completeAttempt} />}
+        {state.stage === 'revise' && scenario && attempt && <RevisionScreen scenario={scenario} attempt={attempt} onBack={() => dispatch({ type: 'GO_BACK' })} onKeep={() => dispatch({ type: 'KEEP_DESIGN' })} onRevise={() => dispatch({ type: 'REVISE' })} />}
         {state.stage === 'prescription' && scenario && attempt && <PrescriptionCard scenario={scenario} attempt={attempt} onReset={() => dispatch({ type: 'RESET' })} />}
       </main>
       <footer className="app-footer">이 활동은 실제 제작 안내가 아닌 화면 속 생각 실험이에요.</footer>

@@ -55,7 +55,12 @@ export interface PartOption {
   testIntro: string;
 }
 
-export interface Feedback { id: string; effect: string; remaining: string }
+export interface Feedback {
+  id: string;
+  effect: string;
+  remaining: string;
+  followUpTestId?: TestId;
+}
 export interface CompatibilityRule {
   scenarioId: ToolId;
   problemId: string;

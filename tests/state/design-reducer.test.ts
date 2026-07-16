@@ -22,4 +22,26 @@ describe('design reducer', () => {
     expect(changed.attempts).toHaveLength(1); expect(changed.currentTestRuns).toEqual({});
   });
   it('resets the full session without browser storage', () => expect(designReducer(redesign, { type: 'RESET' })).toEqual(initialState));
+  it('goes back one app step while preserving useful selections', () => {
+    const testing = designReducer(designReducer(designReducer(redesign, { type: 'CHECK_PROMISE', checked: true }), { type: 'SELECT_PART', partId: 'hex-cap' }), { type: 'BEGIN_TESTS' });
+    const back = designReducer(testing, { type: 'GO_BACK' });
+    expect(back.stage).toBe('redesign');
+    expect(back.selectedPartId).toBe('hex-cap');
+    expect(back.promiseChecked).toBe(true);
+  });
+  it('does not duplicate a completed attempt when reviewing test results again', () => {
+    const results = evaluateDesign('glue-cap', 'cap-rolls', 'hex-cap');
+    const completed = {
+      ...redesign,
+      stage: 'revise' as const,
+      selectedPartId: 'hex-cap' as const,
+      currentTestRuns: Object.fromEntries(results.map((result) => [result.testId, result])),
+      attempts: [{ problemId: 'cap-rolls', partId: 'hex-cap' as const, results }],
+    };
+    const reviewing = designReducer(completed, { type: 'GO_BACK' });
+    expect(reviewing.attempts).toHaveLength(0);
+    const confirmed = designReducer(reviewing, { type: 'COMPLETE_ATTEMPT', attempt: completed.attempts[0] });
+    expect(confirmed.attempts).toHaveLength(1);
+    expect(confirmed.stage).toBe('revise');
+  });
 });

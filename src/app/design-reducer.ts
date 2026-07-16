@@ -17,6 +17,7 @@ export type DesignAction =
   | { type: 'COMPLETE_ATTEMPT'; attempt: DesignAttempt }
   | { type: 'KEEP_DESIGN' }
   | { type: 'REVISE' }
+  | { type: 'GO_BACK' }
   | { type: 'RESET' };
 
 export function designReducer(state: DesignState, action: DesignAction): DesignState {
@@ -37,6 +38,23 @@ export function designReducer(state: DesignState, action: DesignAction): DesignS
     }
     case 'KEEP_DESIGN': return state.stage === 'revise' ? { ...state, stage: 'prescription' } : state;
     case 'REVISE': return state.stage === 'revise' && state.attempts.length === 1 ? { ...state, stage: 'redesign', selectedPartId: null, currentTestRuns: {}, promiseChecked: true } : state;
+    case 'GO_BACK': {
+      if (state.stage === 'tool-pick') return initialState;
+      if (state.stage === 'observe') return { ...initialState, stage: 'tool-pick' };
+      if (state.stage === 'redesign') return { ...state, stage: 'observe', selectedPartId: null, currentTestRuns: {}, attempts: [] };
+      if (state.stage === 'test') return { ...state, stage: 'redesign', currentTestRuns: {} };
+      if (state.stage === 'revise' && state.attempts.length) {
+        const latest = state.attempts[state.attempts.length - 1];
+        return {
+          ...state,
+          stage: 'test',
+          selectedPartId: latest.partId,
+          currentTestRuns: Object.fromEntries(latest.results.map((result) => [result.testId, result])),
+          attempts: state.attempts.slice(0, -1),
+        };
+      }
+      return state;
+    }
     case 'RESET': return initialState;
   }
 }
