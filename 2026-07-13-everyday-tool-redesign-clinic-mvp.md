@@ -552,17 +552,17 @@ everyday-tool-redesign-clinic/
 
 **Files:**
 
-- Create: `/Users/kimhongnyeon/Dev/codex/everyday-tool-redesign-clinic/package.json`
-- Create: `/Users/kimhongnyeon/Dev/codex/everyday-tool-redesign-clinic/vite.config.ts`
-- Create: `/Users/kimhongnyeon/Dev/codex/everyday-tool-redesign-clinic/vitest.config.ts`
-- Create: `/Users/kimhongnyeon/Dev/codex/everyday-tool-redesign-clinic/playwright.config.ts`
-- Create: `/Users/kimhongnyeon/Dev/codex/everyday-tool-redesign-clinic/scripts/check-file-lengths.mjs`
-- Create: `/Users/kimhongnyeon/Dev/codex/everyday-tool-redesign-clinic/src/test/setup.ts`
+- Create: `~/Dev/codex/everyday-tool-redesign-clinic/package.json`
+- Create: `~/Dev/codex/everyday-tool-redesign-clinic/vite.config.ts`
+- Create: `~/Dev/codex/everyday-tool-redesign-clinic/vitest.config.ts`
+- Create: `~/Dev/codex/everyday-tool-redesign-clinic/playwright.config.ts`
+- Create: `~/Dev/codex/everyday-tool-redesign-clinic/scripts/check-file-lengths.mjs`
+- Create: `~/Dev/codex/everyday-tool-redesign-clinic/src/test/setup.ts`
 
 - [ ] **1.1 별도 작업공간에서 Vite React TypeScript 앱을 생성하고 Git 저장소를 초기화합니다.**
 
 ```bash
-cd /Users/kimhongnyeon/Dev/codex
+cd ~/Dev/codex
 npm create vite@latest everyday-tool-redesign-clinic -- --template react-ts
 cd everyday-tool-redesign-clinic
 git init
